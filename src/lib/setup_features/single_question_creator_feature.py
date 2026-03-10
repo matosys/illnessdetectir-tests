@@ -4,9 +4,9 @@ import balderhub.data
 from balderhub.crud.lib.utils.field_callbacks.base_field_callback import CallbackElementObjectT
 from balderhub.data.lib.scenario_features import AbstractDataItemRelatedFeature
 
-from balderhub.data.lib.utils import ResponseMessage, ResponseMessageList, SingleDataItem
+from balderhub.data.lib.utils import ResponseMessage, ResponseMessageList, LookupFieldString
 
-from balderhub.crud.lib.setup_features import SingleDataCreatorFeature
+from balderhub.crud.lib.setup_features import SingleCreatorFeature
 from balderhub.crud.lib.utils.field_callbacks import FieldFillerCallback
 
 
@@ -20,25 +20,34 @@ class ProvideAnswersCallback(FieldFillerCallback):
         super().__init__(html_page)
         self._html_page = html_page
 
-    def execute(
+    def _fill_in(
             self,
             feature: AbstractDataItemRelatedFeature,
-            field: str,
+            abs_field_name: LookupFieldString,
             element_object: CallbackElementObjectT,
-            data_to_fill: SingleDataItem,
+            field_value_to_fill: Any,
+            already_filled_data: dict[str, Any],
             **kwargs
     ) -> Any:
-        val = data_to_fill.get_field_value(field)
 
-
-        for cur_expected_question, cur_answer in val:
+        for cur_expected_question, cur_answer in field_value_to_fill:
             assert self._html_page.span_question.wait_to_be_clickable_for(3).text == cur_expected_question
             self._html_page.btn_by_name(cur_answer).wait_to_be_clickable_for(1).click()
-        return val
+        return field_value_to_fill
+
+    def _unset_field(
+            self,
+            feature: AbstractDataItemRelatedFeature,
+            abs_field_name: LookupFieldString,
+            element_object: CallbackElementObjectT,
+            already_filled_data: dict[str, Any],
+            **kwargs
+    ) -> Any:
+        raise NotImplementedError
 
 
 @balderhub.data.register_for_data_item(QuestionResultDataItem)
-class SingleQuestionCreator(SingleDataCreatorFeature):
+class SingleQuestionCreator(SingleCreatorFeature):
     page = pages.AppWebPage()
 
     def load(self):

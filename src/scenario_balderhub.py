@@ -1,1 +1,1 @@
-from balderhub.crud.scenarios import ScenarioSingleCreateTriangle
+from balderhub.crud.scenarios import ScenarioTriangleSingleCreate

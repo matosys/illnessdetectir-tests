@@ -3,23 +3,23 @@ from __future__ import annotations
 from typing import List
 import balderhub.data
 
-from balderhub.data.lib.scenario_features import ExampleDataProviderFeature
+from balderhub.crud.lib.scenario_features import SingleCreateExampleProvider
 from balderhub.data.lib.utils import NOT_DEFINABLE, ResponseMessageList, ResponseMessage
 
 from lib.utils import QuestionResultDataItem
 
 
 @balderhub.data.register_for_data_item(QuestionResultDataItem)
-class ExampleQuestionProvider(ExampleDataProviderFeature):
+class ExampleQuestionProvider(SingleCreateExampleProvider):
 
     # TODO create function that automates the example generation
 
-    def get_valid_examples(self) -> List[ExampleDataProviderFeature.NamedExample]:
+    def get_valid_examples(self) -> List[SingleCreateExampleProvider.NamedExample]:
 
         return [
-            ExampleDataProviderFeature.NamedExample(
+            SingleCreateExampleProvider.NamedExample(
                 name='Yes-Yes-Yes',
-                data=QuestionResultDataItem(
+                data_item=QuestionResultDataItem(
                     session=NOT_DEFINABLE,
                     questions_and_answers=[
                         ('Do you have a fever (temperature above 100°F / 38°C)?', 'Yes'),
@@ -33,9 +33,9 @@ class ExampleQuestionProvider(ExampleDataProviderFeature):
                     [ResponseMessage('Possible diagnosis: Flu. Recommend rest, fluids, and over-the-counter meds.')])
 
             ),
-            ExampleDataProviderFeature.NamedExample(
+            SingleCreateExampleProvider.NamedExample(
                 name='No-No-No-No',
-                data=QuestionResultDataItem(
+                data_item=QuestionResultDataItem(
                     session=NOT_DEFINABLE,
                     questions_and_answers=[
                         ('Do you have a fever (temperature above 100°F / 38°C)?', 'No'),
@@ -50,9 +50,9 @@ class ExampleQuestionProvider(ExampleDataProviderFeature):
                     [ResponseMessage("No clear illness detected. Maybe it's just a bad day - try again with more details!")])
 
             ),
-            ExampleDataProviderFeature.NamedExample(
+            SingleCreateExampleProvider.NamedExample(
                 name='No-Yes-Wet',
-                data=QuestionResultDataItem(
+                data_item=QuestionResultDataItem(
                     session=NOT_DEFINABLE,
                     questions_and_answers=[
                         ('Do you have a fever (temperature above 100°F / 38°C)?', 'No'),
@@ -69,7 +69,7 @@ class ExampleQuestionProvider(ExampleDataProviderFeature):
             ),
         ]
 
-    def get_invalid_examples(self) -> List[ExampleDataProviderFeature.NamedExample]:
+    def get_invalid_examples(self) -> List[SingleCreateExampleProvider.NamedExample]:
         return [
             # TODO
         ]

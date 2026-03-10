@@ -1,5 +1,5 @@
-balderhub-crud==0.0.1b2
-balderhub-data==0.0.1b2
+balderhub-crud==0.0.1b3
+balderhub-data==0.0.1b3
 balderhub-selenium==0.0.1b0
 balderhub-html==0.0.1b0
 baldertest==0.1.0

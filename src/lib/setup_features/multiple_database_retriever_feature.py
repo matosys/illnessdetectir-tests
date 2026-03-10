@@ -4,13 +4,13 @@ import sqlite3
 import balderhub.data
 from balderhub.data.lib.utils import SingleDataItemCollection
 
-from balderhub.crud.lib.scenario_features import MultipleDataReaderFeature
+from balderhub.crud.lib.scenario_features import MultipleReaderFeature
 
 from lib.utils import QuestionResultDataItem
 
 
 @balderhub.data.register_for_data_item(QuestionResultDataItem)
-class MultipleDatabaseReceiver(MultipleDataReaderFeature):
+class MultipleDatabaseReceiver(MultipleReaderFeature):
     DATABASE_FILE = '/app/databases/sessions.db'
     database = None
 
@@ -36,6 +36,8 @@ class MultipleDatabaseReceiver(MultipleDataReaderFeature):
             row = c.fetchone()
             if row is None:
                 break
+            if row[2] is None:
+                continue
             session_id, result, score = row
             answer_cursor = self.database.cursor()
             answer_cursor.execute('SELECT question, answer_text FROM answers WHERE session_id=? ORDER BY created_at', (session_id,))
